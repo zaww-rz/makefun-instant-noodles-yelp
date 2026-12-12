@@ -1,30 +1,27 @@
-"""A pack of instant noodles reviews its human, Yelp-style, in one line.
+"""One-line entry: the instant noodles review their owner's life choices.
 
-Bounty limit: 199 characters. The pack is happy to be the reliable
-2 a.m. emergency food — it only docks one star because the emergency
-keeps turning out to be an ordinary Tuesday.
+The joke runs on one connector with two readings. The setup sells
+"emergency" as a genuine 2 a.m. crisis; the last word reveals the
+emergency is scheduled every Tuesday, which makes it not an emergency
+at all but a menu. Punch word last, nothing after it.
 """
 
-from pathlib import Path
+import os
 
-# The joke is a redefinition: "emergency" sounds dramatic until the
-# final word reveals it is just a normal weeknight, again — the pack
-# is not emergency food, it is the dinner plan. Keeping "Tuesday"
-# last lets the punch land with nothing after it, and the specific
-# "straight from the pot" detail keeps the scene instantly visual.
-REVIEW = (
-    "4 stars: excellent emergency food at 2 a.m., eaten straight "
-    "from the pot — deducted one because every emergency is just Tuesday."
+LINE = (
+    "4 stars: excellent 2 a.m. emergency food, eaten straight from "
+    "the pot — docking one star because his emergency is every Tuesday."
 )
-
-OUT = Path("/output/entry.txt")
 
 
 def main() -> None:
-    """Print the review and save it as the single entry line."""
-    print(REVIEW)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(REVIEW + "\n", encoding="utf-8")
+    # Bounty cap is 199 characters; fail loudly rather than submit long.
+    assert len(LINE) <= 199, f"entry line is {len(LINE)} chars, cap is 199"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE + "\n")
+    print(LINE)
 
 
 if __name__ == "__main__":
